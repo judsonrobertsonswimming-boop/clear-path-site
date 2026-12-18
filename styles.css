@@ -528,3 +528,8 @@ blockquote{border-radius:0;background:rgba(255,255,255,.07)}
 .review .av.ph{border-radius:50%;width:72px;height:72px;outline:2px solid var(--gold);outline-offset:2px}
 .review footer b{font-size:17px}
 .ticker-track.logos{animation-duration:90s}
+
+/* application sent */
+.form-thanks{align-content:center;min-height:320px;text-align:left}
+.form-thanks h3{font-family:var(--hfont);font-weight:800;font-size:1.5rem;line-height:1.25;color:var(--navy);margin:0}
+.form-thanks p{margin:0;color:var(--ink);font-size:16.5px;line-height:1.6}

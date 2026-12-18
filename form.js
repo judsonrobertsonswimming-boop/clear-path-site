@@ -99,22 +99,23 @@
     const err = form.querySelector('.form-error');
     if (!d.name.trim() || !/^\S+@\S+\.\S+$/.test(d.email)) { err.hidden = false; return; }
     err.hidden = true;
-    const body = `Name: ${d.name}\nEmail: ${d.email}\nPhone: ${d.phone}\nCurrent role: ${d.role}\nTarget industry: ${d.industry}\n\n${d.message}`;
-    const TO = 'clearapathtomedicalsales@gmail.com';
-    const SUBJECT = 'New application - Clear Path';
-    const mailto = () => { location.href = 'mailto:' + TO + '?subject=' + encodeURIComponent(SUBJECT) + '&body=' + encodeURIComponent(body); };
     const btn = form.querySelector('button[type="submit"], .btn');
-    const note = form.querySelector('.fine');
-    if (btn) btn.disabled = true;
-    // Sends the application by email through FormSubmit. The subject line is what the Zapier text alert looks for.
-    fetch('https://formsubmit.co/ajax/' + TO, {
+    if (btn) { btn.disabled = true; btn.dataset.label = btn.textContent; btn.textContent = 'Sending...'; }
+    // Sends the application straight to Zapier, which texts and emails Chris. No email app opens.
+    fetch('https://hooks.zapier.com/hooks/catch/29885513/4i29isy/', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({ _subject: SUBJECT, _template: 'table', _captcha: 'false', _cc: 'clearpathleads.s0z0ua@zapiermail.com', Name: d.name, Email: d.email, Phone: d.phone, 'Current role': d.role, 'Target industry': d.industry, Message: d.message })
-    }).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(j => {
-      if (String(j.success) !== 'true') throw new Error('not sent');
-      form.reset();
-      if (note) note.textContent = 'Thank you. Your application was sent. Chris will reply personally.';
-    }).catch(mailto).finally(() => { if (btn) btn.disabled = false; });
+      body: new URLSearchParams({ name: d.name, email: d.email, phone: d.phone || '', role: d.role || '', industry: d.industry || '', message: d.message || '', page: location.href })
+    }).then(r => { if (!r.ok) throw new Error('not sent'); }).then(() => {
+      const done = document.createElement('div');
+      done.className = 'form form-thanks';
+      done.setAttribute('role', 'status');
+      done.innerHTML = '<h3>Thank you. Your application was sent.</h3><p>Chris will review it and reply to you personally, usually within one business day.</p>';
+      form.replaceWith(done);
+      done.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    }).catch(() => {
+      err.textContent = 'Sorry, that did not send. Please try again, or call 954-871-6262.';
+      err.hidden = false;
+      if (btn) { btn.disabled = false; btn.textContent = btn.dataset.label; }
+    });
   });
 }
