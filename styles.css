@@ -533,3 +533,8 @@ blockquote{border-radius:0;background:rgba(255,255,255,.07)}
 .form-thanks{align-content:center;min-height:320px;text-align:left}
 .form-thanks h3{font-family:var(--hfont);font-weight:800;font-size:1.5rem;line-height:1.25;color:var(--navy);margin:0}
 .form-thanks p{margin:0;color:var(--ink);font-size:16.5px;line-height:1.6}
+
+/* PayPal buy buttons on packages */
+.pkg-pay{margin-bottom:14px}
+.pkg-pay-k{font-family:var(--hfont);font-weight:800;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-dk);margin-bottom:10px}
+.pkg.feat .pkg-pay{background:#fff;padding:16px 16px 6px}

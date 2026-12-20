@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=4">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="icon" type="image/svg+xml" href="img/logo-mark.svg">
 </head>
@@ -255,6 +255,7 @@
         <p class="pkg-k">Package 1</p><h3>Resume and LinkedIn</h3><p class="pkg-d">Your resume and LinkedIn rewritten so you read like someone already in the industry.</p>
         <p class="pkg-price">$750</p>
         <ul><li>Full resume rewrite</li><li>Full LinkedIn profile rewrite</li><li>A brag book to show hiring managers</li></ul>
+        <div class="pkg-pay"><p class="pkg-pay-k">Buy now</p><div id="paypal-container-RFY63UZCN7PNA"></div></div>
         <a class="btn btn-ghost-navy" href="#apply">Ask about this package <span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
       </li>
       <li class="pkg rv" style="--d:0.1s">
@@ -407,5 +408,14 @@
 </footer>
 
 <script src="form.js?v=3"></script>
+<script src="https://www.paypal.com/sdk/js?client-id=BAAdADPDPrwcaV4PLc2zUQQDFWZ1Oox6YJbiPWVbikiNyCdCo4vX6t0mYi3bd4iOXV6vObAeWAFi3UydEI&components=hosted-buttons&enable-funding=venmo&currency=USD"></script>
+<script>
+  /* PayPal hosted buttons: one id per package */
+  if (window.paypal && paypal.HostedButtons) {
+    ['RFY63UZCN7PNA'].forEach(function (id) {
+      if (document.getElementById('paypal-container-' + id)) paypal.HostedButtons({ hostedButtonId: id }).render('#paypal-container-' + id);
+    });
+  }
+</script>
 </body>
 </html>
