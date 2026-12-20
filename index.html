@@ -269,6 +269,7 @@
         <p class="pkg-k">Package 3</p><h3>VIP</h3><p class="pkg-d">Chris works your search with you, including the networking and outreach.</p>
         <p class="pkg-price">$3,000</p>
         <ul><li>Everything in Package 2</li><li>Networking and outreach handled for you</li><li>Interviews lined up for you</li><li>24/7 access to Chris for 30 days</li></ul>
+        <div class="pkg-pay"><p class="pkg-pay-k">Buy now</p><div id="paypal-container-6JYQ9SFQW6UDA"></div></div>
         <a class="btn" href="#apply">Ask about this package <span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
       </li>
     </ol>
@@ -413,7 +414,7 @@
 <script>
   /* PayPal hosted buttons: one id per package */
   if (window.paypal && paypal.HostedButtons) {
-    ['RFY63UZCN7PNA', 'U87TDGW8KPGCQ'].forEach(function (id) {
+    ['RFY63UZCN7PNA', 'U87TDGW8KPGCQ', '6JYQ9SFQW6UDA'].forEach(function (id) {
       if (document.getElementById('paypal-container-' + id)) paypal.HostedButtons({ hostedButtonId: id }).render('#paypal-container-' + id);
     });
   }
