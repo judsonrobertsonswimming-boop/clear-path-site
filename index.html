@@ -262,6 +262,7 @@
         <p class="pkg-k">Package 2</p><h3>Networking Program</h3><p class="pkg-d">The rebuild, plus one-on-one training on how to network your way in.</p>
         <p class="pkg-price">$1,500</p>
         <ul><li>Everything in Package 1</li><li>One-on-one LinkedIn networking training</li><li>Outreach strategies that get reps to respond</li></ul>
+        <div class="pkg-pay"><p class="pkg-pay-k">Buy now</p><div id="paypal-container-U87TDGW8KPGCQ"></div></div>
         <a class="btn btn-ghost-navy" href="#apply">Ask about this package <span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
       </li>
       <li class="pkg rv feat" style="--d:0.2s"><span class="pkg-flag">Most support</span>
@@ -412,7 +413,7 @@
 <script>
   /* PayPal hosted buttons: one id per package */
   if (window.paypal && paypal.HostedButtons) {
-    ['RFY63UZCN7PNA'].forEach(function (id) {
+    ['RFY63UZCN7PNA', 'U87TDGW8KPGCQ'].forEach(function (id) {
       if (document.getElementById('paypal-container-' + id)) paypal.HostedButtons({ hostedButtonId: id }).render('#paypal-container-' + id);
     });
   }
